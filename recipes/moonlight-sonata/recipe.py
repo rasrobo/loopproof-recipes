@@ -1,4 +1,4 @@
-"""Moonlight Sonata, 1st movement — recipe v1, built from a VERIFIED source, not from memory.
+"""Moonlight Sonata, 1st movement — recipe v2, built from a VERIFIED source, not from memory.
 
 Source: Mutopia Project, Mutopia-2007/02/11-276, typeset by Stewart
 Holmes (CC BY-SA 2.5) — LilyPond engraving after Berners, 1908
@@ -40,11 +40,22 @@ Melody rides the flute lead (GM 73) so it sings over the triplets —
 the RUBRIC separation rule, because in the score the melody and the
 triplets share one staff and one hand.
 
-Performance sources (control-source clarity rule): drums, chords,
-bass and melody are played on the PADS; the triplet arpeggios are
-played on the PIANO/KEYS. In the score the melody and triplets are
-both right hand — splitting them across controls is what makes every
-note's source unambiguous in the tutorial. See TUTORIAL.md.
+Performance sources (control-source clarity rule): EVERY layer is
+played on the PADS (Stage B amendment, 2026-12-01 — the simulator
+writes its pattern from the pads only); each layer keeps its own
+keygroup and voice, which is what makes every note's source
+unambiguous in the tutorial. See TUTORIAL.md.
+
+V2 (2026-12-01): the chord layer was re-voiced after an integrity
+audit against the verified score found the v1 voicings clashed with
+it (a B-major triad against bar 2's C-sharp-minor harmony; foreign
+tones in bars 11-13; long sustains rubbing the triplet figure's
+passing tones in bars 2, 4, 8, 11-14). Every v2 voicing uses only
+tones of the score's harmony for its segment, and chord holds are
+shortened (3.8 steps) to clear the figure. The bass keygroup
+adaptation of the performance (struck pattern an octave up at 12
+onsets, two E3 roots unstruck) is disclosed in TUTORIAL.md step 4;
+this recipe carries the written pitches throughout.
 """
 import json
 import random
@@ -80,7 +91,7 @@ rng = random.Random(14)
 MELODY = {57: (68, 2), 59: (68, 1), 60: (68, 9), 69: (68, 2), 71: (68, 1), 72: (68, 6), 78: (69, 6), 84: (68, 6), 90: (66, 3), 93: (71, 3), 96: (64, 3), 117: (67, 2), 119: (67, 1), 120: (67, 9), 129: (67, 2), 131: (67, 1), 132: (67, 9), 141: (66, 3), 144: (66, 6), 150: (67, 3), 153: (64, 3), 156: (66, 6), 162: (66, 6)}
 BASS = {0: [37, 49], 12: [35, 47], 24: [33, 45], 30: [30, 42], 36: [32, 44], 42: [32, 44], 48: [37, 44, 49], 60: [36, 44, 48], 72: [37, 49], 78: [30, 42], 84: [35, 47], 90: [35, 47], 96: [40, 52], 108: [40, 52], 120: [38, 50], 132: [36, 48], 135: [35, 47], 138: [34, 46], 144: [35, 47], 150: [40], 153: [43], 156: [42], 162: [30, 42]}
 ARP = {0: 56, 1: 61, 2: 64, 3: 56, 4: 61, 5: 64, 6: 56, 7: 61, 8: 64, 9: 56, 10: 61, 11: 64, 12: 56, 13: 61, 14: 64, 15: 56, 16: 61, 17: 64, 18: 56, 19: 61, 20: 64, 21: 56, 22: 61, 23: 64, 24: 57, 25: 61, 26: 64, 27: 57, 28: 61, 29: 64, 30: 57, 31: 62, 32: 66, 33: 57, 34: 62, 35: 66, 36: 56, 37: 60, 38: 66, 39: 56, 40: 61, 41: 64, 42: 56, 43: 61, 44: 63, 45: 54, 46: 60, 47: 63, 48: 52, 49: 56, 50: 61, 51: 56, 52: 61, 53: 64, 54: 56, 55: 61, 56: 64, 57: 56, 58: 61, 59: 64, 60: 56, 61: 63, 62: 66, 63: 56, 64: 63, 65: 66, 66: 56, 67: 63, 68: 66, 69: 56, 70: 63, 71: 66, 72: 56, 73: 61, 74: 64, 75: 56, 76: 61, 77: 64, 78: 57, 79: 61, 80: 66, 81: 57, 82: 61, 83: 66, 84: 56, 85: 59, 86: 64, 87: 56, 88: 59, 89: 64, 90: 57, 91: 59, 92: 63, 93: 57, 94: 59, 95: 63, 96: 56, 97: 59, 98: 64, 99: 56, 100: 59, 101: 64, 102: 56, 103: 59, 104: 64, 105: 56, 106: 59, 107: 64, 108: 55, 109: 59, 110: 64, 111: 55, 112: 59, 113: 64, 114: 55, 115: 59, 116: 64, 117: 55, 118: 59, 119: 64, 120: 55, 121: 59, 122: 65, 123: 55, 124: 59, 125: 65, 126: 55, 127: 59, 128: 65, 129: 55, 130: 59, 131: 65, 132: 55, 133: 60, 134: 64, 135: 55, 136: 59, 137: 64, 138: 55, 139: 61, 140: 64, 141: 54, 142: 61, 143: 64, 144: 54, 145: 59, 146: 62, 147: 54, 148: 59, 149: 62, 150: 55, 151: 59, 152: 61, 153: 52, 154: 59, 155: 61, 156: 54, 157: 59, 158: 62, 159: 54, 160: 59, 161: 62, 162: 54, 163: 58, 164: 61, 165: 54, 166: 58, 167: 61}
-CHORDS = {0: [61, 64, 68], 12: [59, 63, 66], 24: [57, 61, 64], 30: [57, 62, 66], 36: [56, 60, 63], 48: [61, 64, 68], 60: [56, 60, 63], 72: [61, 64, 68], 78: [57, 61, 66], 84: [59, 63, 66], 96: [59, 64, 68], 108: [59, 64, 68], 120: [57, 62, 66], 132: [59, 64, 68], 135: [59, 63, 66], 138: [58, 61, 66], 144: [59, 63, 66], 150: [59, 64, 68], 156: [58, 61, 66], 162: [58, 61, 66]}
+CHORDS = {0: [61, 64, 68], 12: [61, 64, 68], 24: [57, 61, 64], 30: [57, 62, 66], 36: [56, 60, 63], 48: [61, 64, 68], 60: [56, 60, 63], 72: [61, 64, 68], 78: [57, 61, 66], 84: [56, 59, 64], 96: [59, 64, 68], 108: [59, 64, 67], 120: [59, 62, 67], 132: [60, 64, 67], 135: [59, 64, 67], 138: [58, 61, 64], 144: [59, 62, 66], 150: [55, 59, 64], 156: [59, 62], 162: [58, 61, 66]}
 
 CYCLES = 5
 for cyc in range(CYCLES):
@@ -97,7 +108,7 @@ for cyc in range(CYCLES):
     # chords — editorial voicings of the verified harmony, per half-bar
     for st, notes in CHORDS.items():
         for j, n in enumerate(notes):
-            add(max(0.0, base + st * STEP + lag) + j * 0.012, 0, n, 5.8 * STEP,
+            add(max(0.0, base + st * STEP + lag) + j * 0.012, 0, n, 3.8 * STEP,
                 62 + rng.randint(-5, 5))
     if cyc >= 1:  # bass octaves/chords, on their verified steps
         for st, notes in BASS.items():
@@ -157,7 +168,7 @@ for ch, prog in ((0, 0), (1, 32), (2, 73), (3, 0), (9, 0)):
 emit("melody+chords", {0, 2, 3})
 emit("bass+drums", {1, 9})
 
-out = "moonlight_v1.mid"
+out = "moonlight_v2.mid"
 mid.save(out)
 with open("moonlight_expected.json", "w") as f:
     json.dump({"song": "Moonlight Sonata, 1st movement (verified Mutopia Op. 27 No. 2)",
