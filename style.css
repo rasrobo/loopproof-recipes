@@ -142,3 +142,89 @@ footer .spacer { margin-left: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hw-stage canvas { scroll-behavior: auto; }
 }
+
+/* --- Watch the principles: video cards + inline modal player --- */
+.watch { margin-top: 3rem; }
+.watch h2 {
+  font-family: "Staatliches", Georgia, serif; font-weight: 400;
+  font-size: 1.9rem; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--amber-soft); margin: 2.2rem 0 .6rem;
+}
+.watch-intro { color: var(--muted); margin: 0 0 .4rem; }
+.vidgrid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.1rem; margin: 1.4rem 0 2rem;
+}
+.vidcard {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 1rem 1.1rem 1.05rem;
+}
+.vidthumb {
+  position: relative; display: block; width: 100%; padding: 0;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  background: #000; cursor: pointer; font: inherit;
+}
+.vidthumb img {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+}
+.vidthumb:hover { border-color: var(--amber); }
+.vidthumb:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.vidbadge {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 3.2rem; height: 3.2rem; border-radius: 50%;
+  background: rgba(11, 14, 23, .74); border: 1px solid var(--amber);
+  display: flex; align-items: center; justify-content: center;
+}
+.vidbadge::after {
+  content: ""; margin-left: .18rem;
+  border-left: .95rem solid var(--amber);
+  border-top: .58rem solid transparent;
+  border-bottom: .58rem solid transparent;
+}
+.plthumb {
+  aspect-ratio: 16 / 9; display: flex; align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--panel-2), var(--ink));
+}
+.plthumb-label {
+  font-family: "Staatliches", Georgia, serif; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--amber-soft); font-size: 1.15rem;
+  position: absolute; bottom: .7rem; left: .9rem;
+}
+.vidcard h3 {
+  font-family: "Staatliches", Georgia, serif; font-weight: 400;
+  font-size: 1.28rem; letter-spacing: .02em; text-transform: uppercase;
+  color: var(--paper); margin: .85rem 0 .3rem; line-height: 1.25;
+}
+.vidcard .vidwho { color: var(--amber-soft); font-size: .95rem; margin: 0 0 .45rem; }
+.vidcard p { color: var(--muted); font-size: .95rem; margin: 0 0 .6rem; }
+.vidcard .vidlinks { font-size: .9rem; margin-bottom: 0; }
+.vidmodal {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+}
+.vidmodal[hidden] { display: none; }
+.vidmodal-backdrop { position: absolute; inset: 0; background: rgba(4, 6, 12, .84); }
+.vidmodal-box {
+  position: relative; width: min(920px, 92vw);
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 1rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+.vidmodal-frame {
+  position: relative; aspect-ratio: 16 / 9; background: #000;
+  border-radius: 10px; overflow: hidden;
+}
+.vidmodal-frame iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+.vidmodal-close {
+  position: absolute; top: .55rem; right: .7rem; z-index: 2;
+  width: 2.2rem; height: 2.2rem; border-radius: 999px;
+  background: var(--panel-2); color: var(--paper);
+  border: 1px solid var(--line); font-size: 1.25rem; line-height: 1;
+  cursor: pointer; font-family: inherit;
+}
+.vidmodal-close:hover { border-color: var(--amber); color: var(--amber-soft); }
+.vidmodal-close:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.vidmodal-cap { color: var(--muted); font-size: .92rem; margin: .7rem 0 0; }
