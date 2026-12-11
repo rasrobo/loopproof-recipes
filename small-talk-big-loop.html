@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Talk, Big Loop · LoopProof</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XB7QHCX556"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XB7QHCX556');
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="index.html">Loop<em>Proof</em></a>
+  <nav>
+    <a href="index.html">Songs</a>
+    <a href="principles.html">The Principles</a>
+    <a href="rubric.html">The Rubric</a>
+    <a href="https://rasrobo.github.io/0700-aam-sim/">Play the simulator</a>
+  </nav>
+</header>
+<main><p class="crumb"><a href="index.html">← All songs</a></p><article><div class="pagemeta"><span>📄 <a href="recipes/small-talk-big-loop/recipe.py">recipe.py</a> — the code that builds this song's MIDI</span><span>🎛 <a href="https://rasrobo.github.io/0700-aam-sim/">open the simulator</a> and follow along</span></div><h1>Small Talk, Big Loop — the recipe</h1>
+<p>An original LoopProof song, taken apart into a tutorial. Four chords,
+one conversation nobody quite has, and a loop that never breaks.
+Every step below loads straight into the simulator — open a stage
+link, press play, and you are playing the song at that stage of the
+build. The notes are free; they always were.</p>
+<p><strong>The song:</strong> 104 BPM, A minor, straight 16ths. One four-bar figure —
+Am – F – C – G (i–VI–III–VII) — stacked layer by layer, exactly the
+way the video builds it.</p>
+<p>Simulator: <a href="https://rasrobo.github.io/0700-aam-sim/">https://rasrobo.github.io/0700-aam-sim/</a></p>
+<h2>Step 1 — The figure</h2>
+<p>One chord per bar: <strong>A minor, F, C, G</strong>, round and round.</p>
+<ul>
+<li><strong>Bass</strong> (track 13): the root of each chord on beat <strong>1</strong> and beat
+  <strong>3</strong> — A1, F1, C2, G1.</li>
+<li><strong>Stabs</strong> (track 15): the chord's triad, plucked, on the <strong>"and" of
+  2</strong> and the <strong>"and" of 4</strong> of every bar.
+  Am: A3 C4 E4 · F: F3 A3 C4 · C: C4 E4 G4 · G: G3 B3 D4.</li>
+</ul>
+<p>That call and answer — a statement, and a polite reply — is the whole
+conversation the song is about.</p>
+<p>▶ <a href="https://rasrobo.github.io/0700-aam-sim/#s=eyJ2IjoyLCJicG0iOjEwNCwiY2VsbHMiOnsiMTMsMCI6WzMzXSwiMTMsOCI6WzMzXSwiMTMsMTYiOlsyOV0sIjEzLDI0IjpbMjldLCIxMywzMiI6WzM2XSwiMTMsNDAiOlszNl0sIjEzLDQ4IjpbMzFdLCIxMyw1NiI6WzMxXSwiMTUsNiI6WzU3LDYwLDY0XSwiMTUsMTQiOls1Nyw2MCw2NF0sIjE1LDIyIjpbNTMsNTcsNjBdLCIxNSwzMCI6WzUzLDU3NjBdLCIxNSwzOCI6WzYwLDY0LDY3XSwiMTUsNDYiOls2MCw2NCw2N10sIjE1LDU0IjpbNTUsNTksNjJdLCIxNSw2MiI6WzU1LDU5LDYyXX0sInZlbHMiOnsiMTMsMCI6WzExOF0sIjEzLDgiOjExMl0sIjEzLDE2IjpbMTE4XSwiMTMsMjQiOjExMl0sIjEzLDMyIjpbMTE4XSwiMTMsNDAiOjExMl0sIjEzLDQ4IjpbMTE4XSwiMTMsNTYiOjExMl0sIjE1LDYiOlsxMDAsMTAwLDEwMF0sIjE1LDE0IjpbMTA0LDEwNCwxMDRdLCIxNSwyMiI6WzEwMCwxMDAsMTAwXSwiMTUsMzAiOlsxMDQsMTA0LDEwNF0sIjE1LDM4IjpbMTAwLDEwMCwxMDBdLCIxNSw0NiI6WzEwNCwxMDQsMTA0XSwiMTUsNTQiOlsxMDAsMTAwLDEwMF0sIjE1LDYyIjpbMTA0LDEwNCwxMDRdfX0">Load step 1 in the simulator</a></p>
+<h2>Step 2 — The pulse</h2>
+<ul>
+<li><strong>Kick</strong> (track 0): beat <strong>1</strong> and beat <strong>3</strong>, under the bass.</li>
+<li><strong>Closed hats</strong> (track 2): straight <strong>8th notes</strong>, ticking like a
+  wall clock.</li>
+</ul>
+<p>Nothing fancy — a pulse you can trust, so everything else can lean
+on it. <em>(Principle 1: start with a pulse you can trust.)</em></p>
+<p>▶ Load step 2: see <code>links.json</code> in this folder (<code>pulse</code>).</p>
+<h2>Step 3 — The melody</h2>
+<ul>
+<li><strong>Pluck</strong> (track 11): one note per beat — <strong>root, fifth, octave,
+  fifth</strong> of each chord in turn.
+  Am: A4 E5 A5 E5 · F: F4 C5 F5 C5 · C: C5 G5 C6 G5 · G: G4 D5 G5 D5.</li>
+</ul>
+<p>The same four shapes wearing each chord in turn. It goes on last,
+and on top — a melody is the part people hum in the kitchen later.
+<em>(Principle 5: the melody goes on last and on top.)</em></p>
+<p>▶ Load step 3: see <code>links.json</code> (<code>melody</code>).</p>
+<h2>Step 4 — The variation</h2>
+<p>The bridge strips everything back to <strong>bass and stabs</strong>, thinned:
+bass on beat 1 only, one stab per bar. Room to breathe — and proof
+the loop stands on its own. <em>(Principle 6: a good loop sounds
+finished at any moment.)</em></p>
+<p>▶ Load step 4: see <code>links.json</code> (<code>bridge</code>).</p>
+<h2>Step 5 — Prove it</h2>
+<p>The full stack returns. On the record, a <strong>shaker</strong> rides 16ths
+through the final chorus — here the hats open up to <strong>16ths</strong> and do
+that job. One honest machine note: the simulator's grid runs 63
+steps, so the very last hat 16th of the fourth bar rests — the loop
+point lands clean without it. The loop never breaks.</p>
+<p>▶ Load step 5: see <code>links.json</code> (<code>finale</code>).</p>
+<h2>The principles in this song</h2>
+<ol>
+<li><strong>Start with a pulse you can trust</strong> — step 2.</li>
+<li><strong>One layer, one job</strong> — every layer above does exactly one thing.</li>
+<li><strong>Leave space</strong> — the bass plays two notes a bar; the stabs answer
+   twice; nobody fills the gaps.</li>
+<li><strong>Listen before you add</strong> — each step is the previous step, heard
+   again, plus one idea.</li>
+<li><strong>The melody goes on last and on top</strong> — step 3.</li>
+<li><strong>A good loop sounds finished at any moment</strong> — step 4 takes
+   almost everything away, and it still sounds like the song.</li>
+</ol>
+<hr />
+<p><em>Every layer of this song was built on the machine, one stage at a
+time, from the links above. Simulator:
+<a href="https://rasrobo.github.io/0700-aam-sim/">https://rasrobo.github.io/0700-aam-sim/</a> — an independent simulator;
+not affiliated with Music Tribe / Behringer.</em></p></article></main>
+<footer>
+  <span>LoopProof — the song is the proof. Everything here is open source.</span>
+  <span>☕ <a href="https://buymeacoffee.com/robodigitalis">Buy me a coffee</a></span>
+  <span class="spacer">Built on the free <a href="https://rasrobo.github.io/0700-aam-sim/">0700-AAM simulator</a> of the Behringer Kick.</span>
+  <span>Unofficial project — LoopProof and the 0700-AAM simulator are unaffiliated with Behringer and are not endorsed by Behringer or Music Tribe. Behringer and KICK are trademarks of their respective owners.</span>
+</footer>
+</body>
+</html>
