@@ -21,6 +21,8 @@ import json
 import sys
 from pathlib import Path
 
+import mido
+
 sys.path.insert(0, "/home/hatch/workspace/aam-sim-mcp/src")
 from aam_sim_mcp.codec import state_link  # noqa: E402
 from aam_sim_mcp.model import Pattern  # noqa: E402
@@ -82,10 +84,89 @@ STAGES = [
 ]
 
 
+# ---- recipe MIDI — the notation source for the recipes site ----
+# notation.py builds the page's step tabs and lead sheet from this
+# file, quantized to the step grid, so the notation is the performed
+# loop itself. Channels follow the LoopProof notation layout:
+# 0 chords, 1 bass, 2 melody, 3 arp, 9 drums (GM kit numbers).
+# Gates are editorial, as in the other recipes: pitched notes ring
+# legato to the next onset on their layer (the samples ring in the
+# loop); drum hits gate at half a step.
+TICKS_PER_BEAT = 480
+STEP_TICKS = 120            # straight 16ths
+CYCLES = 4                  # the loop, stated four times
+TRACK_MAP = {KICK: (9, 36), HAT: (9, 42), BASS: (1, None),
+             MELODY: (2, None), STAB: (0, None)}
+MIDI_NAME = "small_talk_v1.mid"
+
+
+def finale_events():
+    """(step, dur_steps, channel, note, vel) for one cycle of the
+    finale — the full stack, exactly as build("finale") lays it out."""
+    pat = build("finale")
+    pitched, events = {}, []
+    for key, notes in pat.cells.items():
+        track, step = (int(x) for x in key.split(","))
+        vels = pat.vels[key]
+        ch, drum = TRACK_MAP[track]
+        if drum is not None:
+            events.append((step, 0.5, 9, drum, vels[0]))
+        else:
+            for n, v in zip(notes, vels):
+                pitched.setdefault(ch, {}).setdefault(
+                    step, []).append((n, v))
+    for ch, by_step in pitched.items():
+        onsets = sorted(by_step)
+        for i, s in enumerate(onsets):
+            nxt = (onsets[i + 1] if i + 1 < len(onsets)
+                   else onsets[0] + STEPS)
+            for n, v in by_step[s]:
+                events.append((s, nxt - s, ch, n, v))
+    return sorted(events)
+
+
+def write_midi():
+    mid = mido.MidiFile(ticks_per_beat=TICKS_PER_BEAT)
+    meta = mido.MidiTrack()
+    mid.tracks.append(meta)
+    meta.append(mido.MetaMessage("set_tempo",
+                                 tempo=mido.bpm2tempo(BPM), time=0))
+    for ch, prog in ((0, 0), (1, 32), (2, 0), (9, 0)):
+        meta.append(mido.Message("program_change", channel=ch,
+                                 program=prog, time=0))
+    events = finale_events()
+    for chans in ((0, 1, 2), (9,)):
+        tr = mido.MidiTrack()
+        mid.tracks.append(tr)
+        msgs = []
+        for cyc in range(CYCLES):
+            base = cyc * STEPS * STEP_TICKS
+            for s, d, ch, n, v in events:
+                if ch not in chans:
+                    continue
+                msgs.append((base + round(s * STEP_TICKS),
+                             mido.Message("note_on", channel=ch, note=n,
+                                          velocity=v, time=0)))
+                msgs.append((base + round((s + d) * STEP_TICKS),
+                             mido.Message("note_off", channel=ch, note=n,
+                                          velocity=0, time=0)))
+        msgs.sort(key=lambda x: x[0])
+        last = 0
+        for t, m in msgs:
+            m.time = t - last
+            last = t
+            tr.append(m)
+        tr.append(mido.MetaMessage("end_of_track", time=0))
+    mid.save(str(HERE / MIDI_NAME))
+    return MIDI_NAME
+
+
 def main():
     spec = {"title": "Small Talk, Big Loop", "bpm": BPM, "steps": STEPS,
             "key": "A minor", "figure": "Am - F - C - G (i-VI-III-VII)",
             "stages": []}
+    spec.update({"step_ticks": STEP_TICKS, "steps_per_cycle": STEPS,
+                 "ticks_per_beat": TICKS_PER_BEAT, "cycles": CYCLES})
     links = {}
     for name, label in STAGES:
         p = build(name)
@@ -94,6 +175,7 @@ def main():
         links[name] = state_link(p)
     (HERE / "spec.json").write_text(json.dumps(spec, indent=1))
     (HERE / "links.json").write_text(json.dumps(links, indent=1))
+    print("wrote", write_midi())
     for name, url in links.items():
         print(name, url)
     print("wrote spec.json + links.json")

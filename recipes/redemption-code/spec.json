@@ -579,5 +579,9 @@
     }
    }
   }
- ]
+ ],
+ "step_ticks": 120,
+ "steps_per_cycle": 16,
+ "ticks_per_beat": 480,
+ "cycles": 4
 }
