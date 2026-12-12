@@ -25,6 +25,11 @@ learn from, build on, and contribute to — and nobody sells it.
 - **Other people's songs.** Recipes only ever deconstruct a
   contributor's own original songs and public-domain / traditional
   material. See `COPYRIGHT.md`.
+- **The video production engine.** The software that produces the
+  project's own videos is not part of the commons and is not
+  published. The commons is the knowledge — the recipes, the method,
+  the templates. The machinery that turns them into the project's
+  videos stays private.
 
 ## What "noncommercial" means here
 
