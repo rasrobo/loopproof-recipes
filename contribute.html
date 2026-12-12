@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributing · LoopProof</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XB7QHCX556"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XB7QHCX556');
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="index.html">Loop<em>Proof</em></a>
+  <nav>
+    <a href="index.html">Songs</a>
+    <a href="principles.html">The Principles</a>
+    <a href="rubric.html">The Rubric</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="governance.html">Governance</a>
+    <a href="brand.html">Brand</a>
+    <a href="copyright.html">Copyright</a>
+    <a href="https://rasrobo.github.io/0700-aam-sim/">Play the simulator</a>
+  </nav>
+</header>
+<main><p class="crumb"><a href="index.html">← All songs</a></p><article><h1>Contributing to LoopProof</h1>
+<p>LoopProof grows by its community: contributors write the recipes,
+fill the song catalog, and — over time — govern the project
+(see <code>GOVERNANCE.md</code>). One rule shapes everything here:</p>
+<p><strong>Discussion first.</strong> Every contribution starts as a conversation,
+not a pull request. A large unannounced PR gets closed on process,
+no matter how good it is.</p>
+<h2>The flow</h2>
+<ol>
+<li><strong>Open an issue first.</strong> For a new recipe, use the <em>Recipe
+   proposal</em> template. For a song the catalog lacks, use the
+   <em>Song-gap request</em> template — you can claim the gap yourself or
+   leave it for another contributor. Say what you want to build and
+   how it fits the material line below.</li>
+<li><strong>Wait for a maintainer's go-ahead.</strong> The discussion settles the
+   scope before any work starts. Maintainers may ask for a smaller
+   first step.</li>
+<li><strong>Send a small, focused PR</strong> that does the one thing the issue
+   agreed. Link the issue. Small PRs get reviewed; sweeping ones get
+   sent back to the issue.</li>
+<li><strong>Sign off and attest</strong> (below). A PR without the attestation and
+   sign-off is not merged.</li>
+</ol>
+<h2>The material line — what a recipe may deconstruct</h2>
+<p>Only two kinds of songs, ever:</p>
+<ul>
+<li><strong>Your own original songs.</strong> You wrote it, you own it, you attest
+  to it (below). This is how the catalog grows: the community fills
+  the gaps with their own songs — no single person makes them all.</li>
+<li><strong>Public-domain or traditional material</strong>, built from a verified
+  public-domain score, with the source named in the tutorial.</li>
+</ul>
+<p>Never: a song still under someone else's copyright. No melody or
+lyric transcription of a protected work, in whole or in part. If you
+are not sure a song is clear, ask in the issue — before building.</p>
+<h2>The no-audio rule</h2>
+<p>Contributions contain knowledge, never sound. <strong>No audio files</strong> —
+no recordings, no rendered performances, no samples — in any PR, in
+any form. A recipe is the score, the steps, and the proof described
+below; the sound happens when someone plays it.</p>
+<h2>What a recipe is</h2>
+<p>One folder per song under <code>recipes/&lt;song-slug&gt;/</code>:</p>
+<ul>
+<li><code>TUTORIAL.md</code> — the written tutorial: the song decomposed into
+  steps, one layer at a time (drums, chords, bass, figures, melody,
+  as the song calls for), each step with a <strong>checkpoint</strong> — the
+  visible state that proves the step landed. The tutorial names its
+  source: for public-domain material, the verified score it was
+  built from; for an original, the contributor's own score.</li>
+<li><code>recipe.py</code> — the machine-readable recipe that builds the song's
+  MIDI.</li>
+<li><code>spec.json</code> — the song's specification the checks run against.</li>
+</ul>
+<p>A recipe ships only when it meets the <strong>prove-it standard</strong>: the
+produced MIDI passes the composition check note for note, and the
+tutorial, followed step by step in a screen recording of the free
+0700-AAM simulator, produces the song. The song is the proof — a
+recipe nobody can follow to the finished song is not finished.</p>
+<p>Any public surface describing the recipe (tutorial, video
+description, post) carries this line verbatim:</p>
+<blockquote>
+<p>Unofficial project — LoopProof and the 0700-AAM simulator are
+unaffiliated with Behringer and are not endorsed by Behringer or
+Music Tribe. Behringer and KICK are trademarks of their respective
+owners.</p>
+</blockquote>
+<h2>Attestation and sign-off</h2>
+<p>Every PR carries both of these, in the PR description:</p>
+<p><strong>Originality attestation</strong> — paste and complete:</p>
+<blockquote>
+<p>I attest that this contribution is my own original work, or is
+built entirely from public-domain / traditional material from the
+source named in it. It contains no third-party copyrighted
+material, no transcription of a protected work, and no audio
+files. I have the right to contribute it under the project's
+licenses.</p>
+</blockquote>
+<p><strong>Sign-off</strong> — add a <code>Signed-off-by: Your Name &lt;you@example.com&gt;</code>
+line (the Developer Certificate of Origin mechanic): it certifies
+you wrote the contribution or otherwise have the right to submit it
+under the project's licenses.</p>
+<p>By contributing, you agree your contribution is licensed on the
+project's terms: content under CC BY-NC 4.0 (<code>LICENSE</code>), code under
+<code>LICENSE-CODE.md</code>.</p>
+<h2>Videos</h2>
+<p>Make videos with the format freely — on <strong>your own channel</strong>, under
+your own name. The LoopProof name and badge mark curated work only;
+how that works, and how a community video gets invited to the
+official channel, is in <code>BRAND.md</code>.</p></article></main>
+<footer>
+  <span>LoopProof — the song is the proof. An open commons: free for noncommercial use (CC BY-NC).</span>
+  <span>☕ <a href="https://buymeacoffee.com/robodigitalis">Buy me a coffee</a></span>
+  <span class="spacer">Built on the free <a href="https://rasrobo.github.io/0700-aam-sim/">0700-AAM simulator</a> of the Behringer Kick.</span>
+  <span>Unofficial project — LoopProof and the 0700-AAM simulator are unaffiliated with Behringer and are not endorsed by Behringer or Music Tribe. Behringer and KICK are trademarks of their respective owners.</span>
+</footer>
+</body>
+</html>

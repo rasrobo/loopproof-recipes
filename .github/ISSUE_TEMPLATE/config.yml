@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the FAQ first
+    url: https://rasrobo.github.io/loopproof-recipes/faq.html
+    about: Most questions — the format, the material line, the badge, selling — are answered there.
+  - name: The recipes site
+    url: https://rasrobo.github.io/loopproof-recipes/
+    about: Every published recipe, free to read and recreate in the simulator.
