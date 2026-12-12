@@ -1,0 +1,25 @@
+name: Governance check
+
+# The roster is the single source of truth for who governs this
+# project. Any PR that touches the governance paths must keep the
+# roster valid and CODEOWNERS in sync with it.
+on:
+  pull_request:
+    paths:
+      - "governance/**"
+      - "GOVERNANCE.md"
+      - ".github/**"
+  push:
+    branches: [main]
+    paths:
+      - "governance/**"
+      - "GOVERNANCE.md"
+      - ".github/**"
+
+jobs:
+  roster:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate roster and CODEOWNERS
+        run: python3 governance/check_roster.py

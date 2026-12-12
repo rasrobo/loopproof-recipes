@@ -128,7 +128,36 @@ by a count of votes.</p>
 </ul>
 <p>Everything else — roadmap, catalog priorities, process details,
 these mechanics themselves — evolves by the governance of the
-current phase.</p></article></main>
+current phase.</p><section class="govstate">
+<h2>Current state of the handover</h2>
+<p><em>This section is generated from
+<a href="governance/maintainers.json"><code>governance/maintainers.json</code></a>
+— the roster is the single source of truth for who governs
+LoopProof. It changes only by a maintainer grant (below), never by
+hand-editing this page.</em></p>
+<p><strong>Phase 1 of 3 —
+Founder-led</strong>. The path: <strong>Phase 1 — Founder-led</strong> → Phase 2 — Maintainer council → Phase 3 — Full community governance.
+Phase 2 begins when at least 3 maintainers hold standing and the founder declares the transition in an issue and on the site.</p>
+<h3>The founder</h3>
+<p><a href="https://github.com/rasrobo">@rasrobo</a> — retained in every
+phase:</p>
+<ul><li>Stewardship of the LoopProof name and badge: granting badge use, and revoking it for cause. This does not transfer.</li><li>The official channel&#x27;s publish verdict during Phases 1-2. At Phase 3, channel curation passes to the council under the badge rules (BRAND.md).</li></ul>
+<h3>Maintainers</h3>
+<ul><li><a href="https://github.com/rasrobo">@rasrobo</a> — standing since 2026-12-12. Founder — bootstrap maintainer. The first standing grants seed the council.</li></ul>
+<h3>How standing is earned</h3>
+<ol><li>Contribute under CONTRIBUTING.md: proposals discussed in issues first, then small, focused PRs.</li><li>Sustain the work over time — proven recipes, reviews held to the rubric, curation. Standing is earned in the open, by the work.</li><li>A maintainer, or the candidate, opens a Maintainer standing proposal issue with the evidence linked.</li><li>The current maintainers discuss it in that issue. Consensus — agreement with no sustained objection — grants standing.</li><li>The grant is executed as a pull request that edits only governance/maintainers.json, reviewed and merged by the maintainers. No other approval is needed, from anyone.</li></ol>
+<h3>How a grant happens</h3>
+<ol><li>Open a Maintainer standing proposal issue (the template carries the evidence sections and the consensus checklist).</li><li>Discussion happens in the issue. Every current maintainer signs off on the checklist, or raises an objection in the open.</li><li>Objections are answered in the discussion until they are resolved or withdrawn. An objection is never overridden by a vote count.</li><li>When the checklist is complete and the objections field reads none / all resolved, open the grant PR: one commit that adds the candidate to governance/maintainers.json and touches nothing else.</li><li>The grant PR needs one approving review from a code owner of the governance paths (a maintainer who is not the PR author). Merge it.</li><li>The site rebuild renders the new roster on the Governance page. The grant is now the project&#x27;s public, living state.</li></ol>
+<p><strong>Consensus:</strong> Consensus means agreement with no sustained objection. A sustained objection is answered in the discussion — it is never overridden by a vote count.</p>
+<h3>The founding terms — locked</h3>
+<ul><li>Content under CC BY-NC 4.0; code under LICENSE-CODE.md. Material already released keeps its license permanently.</li><li>The material line: contributors&#x27; own originals and public-domain / traditional material only.</li><li>The no-audio rule: knowledge, never sound.</li><li>Discussion first: every change starts as a conversation.</li><li>The badge model: the LoopProof name marks curated work only.</li><li>The video production engine is not part of the commons.</li></ul>
+<h3>What enforces this</h3>
+<p>Generated from this roster at build time (.github/CODEOWNERS) — the maintainers listed here are the code owners of the governance paths: /governance/, /GOVERNANCE.md, /.github/, and the founding-terms documents.</p>
+<p>Branch protection on <code>main</code>: pull
+requests need 1 approving
+review, and code-owner review is required — so a change to a
+governed path merges only with a maintainer's approval. Pull requests to main need one approving review; changes to code-owned paths need a code owner&#x27;s review. Repository admins are not bound by the rule, so the founder&#x27;s publishing account can still push the site directly — see governance/SETUP.md.</p>
+</section></article></main>
 <footer>
   <span>LoopProof — the song is the proof. An open commons, run by its community: free for noncommercial use (CC BY-NC).</span>
   <span>☕ <a href="https://buymeacoffee.com/robodigitalis">Buy me a coffee</a></span>
