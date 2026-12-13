@@ -55,6 +55,7 @@ Three things standing is not:
   grant discussion as the first maintainer.
 - Phase 2 begins when at least three maintainers hold standing and
   the founder declares the transition in an issue and on the site.
+  *(This trigger was ratified by the founder on 2026-12-13.)*
 
 ### Phase 2 — Maintainer council
 

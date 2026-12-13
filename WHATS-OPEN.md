@@ -40,6 +40,9 @@ commons is for — that video is your work, on your channel. If you are
 unsure whether a use is commercial, open an issue and ask before you
 rely on it.
 
+*This interpretation of "noncommercial" was ratified by the founder
+on 2026-12-13.*
+
 ## A note on public-domain songs
 
 Several recipes deconstruct compositions that are themselves public

@@ -8,6 +8,9 @@ software), and it is **not** an OSI-approved open source license,
 because it restricts commercial use. We say so plainly rather than
 calling it something it is not.
 
+*Status: these terms stand as written — ratified by the founder on
+2026-12-13. They have not had a legal review.*
+
 ## Terms
 
 Copyright the LoopProof contributors.

@@ -61,3 +61,7 @@ If you contributed material that was removed and you believe the
 removal was in error, open an issue and say why — the discussion
 process in `CONTRIBUTING.md` is the route, and removals made in
 error are restored.
+
+*This contact route — an issue in this repository, or GitHub's DMCA
+process, with no dedicated email — was ratified by the founder on
+2026-12-13.*
